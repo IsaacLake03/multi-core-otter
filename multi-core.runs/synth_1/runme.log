@@ -1,0 +1,441 @@
+
+*** Running vivado
+    with args -log multi_core_cache.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source multi_core_cache.tcl
+
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Thu Mar  5 17:42:46 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source multi_core_cache.tcl -notrace
+create_project: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 619.621 ; gain = 191.191
+Command: synth_design -top multi_core_cache -part xc7a35tcpg236-3
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 28804
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1092.699 ; gain = 470.078
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'multi_core_cache' [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/multi_core_cache.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'otter_cache' [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:24]
+	Parameter CACHE_LINES bound to: 256 - type: integer 
+	Parameter ADDR_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-226] default block is never used [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:126]
+INFO: [Synth 8-226] default block is never used [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:188]
+INFO: [Synth 8-6155] done synthesizing module 'otter_cache' (0#1) [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:24]
+INFO: [Synth 8-6157] synthesizing module 'otter_l2_cache' [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_l2_cache.sv:3]
+	Parameter CACHE_LINES bound to: 1024 - type: integer 
+	Parameter NUM_CORES bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'otter_l2_cache' (0#1) [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_l2_cache.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'multi_core_cache' (0#1) [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/multi_core_cache.sv:10]
+WARNING: [Synth 8-6014] Unused sequential element data_addr_r_reg was removed.  [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:286]
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'memory_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "memory_reg" dissolved into registers
+WARNING: [Synth 8-7129] Port L2_response[1] in module otter_cache is either unconnected or has no load
+WARNING: [Synth 8-7129] Port L2_response[0] in module otter_cache is either unconnected or has no load
+WARNING: [Synth 8-7129] Port snoop_inv_addr[4] in module otter_cache is either unconnected or has no load
+WARNING: [Synth 8-7129] Port snoop_inv_addr[3] in module otter_cache is either unconnected or has no load
+WARNING: [Synth 8-7129] Port snoop_inv_addr[2] in module otter_cache is either unconnected or has no load
+WARNING: [Synth 8-7129] Port snoop_inv_addr[1] in module otter_cache is either unconnected or has no load
+WARNING: [Synth 8-7129] Port snoop_inv_addr[0] in module otter_cache is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:58 ; elapsed = 00:01:11 . Memory (MB): peak = 2834.883 ; gain = 2212.262
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:01:06 ; elapsed = 00:01:20 . Memory (MB): peak = 2834.883 ; gain = 2212.262
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-3
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:06 ; elapsed = 00:01:21 . Memory (MB): peak = 2834.883 ; gain = 2212.262
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a35tcpg236-3
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'otter_cache'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+              STATE_IDLE |                          0000001 |                              000
+           STATE_CAPTURE |                          0000010 |                              001
+           STATE_COMPARE |                          0000100 |                              010
+         STATE_WRITEBACK |                          0001000 |                              100
+          STATE_ALLOCATE |                          0010000 |                              011
+           STATE_WAIT_L2 |                          0100000 |                              101
+          STATE_COMPLETE |                          1000000 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'otter_cache'
+WARNING: [Synth 8-5402] Detected an instance with large pin count 786433 [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_l2_cache.sv:124]
+WARNING: [Synth 8-5402] Detected an instance with large pin count 786433 [C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.srcs/sources_1/new/otter_l2_cache.sv:154]
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:07:12 ; elapsed = 00:08:13 . Memory (MB): peak = 4407.719 ; gain = 3785.098
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	              256 Bit    Registers := 2056  
+	               32 Bit    Registers := 17    
+	               19 Bit    Registers := 1024  
+	                5 Bit    Registers := 4     
+	                2 Bit    Registers := 1030  
+	                1 Bit    Registers := 1069  
++---Muxes : 
+	   2 Input 262144 Bit        Muxes := 2     
+	   2 Input  256 Bit        Muxes := 9     
+	   7 Input  256 Bit        Muxes := 4     
+	   2 Input   32 Bit        Muxes := 48    
+	   4 Input   32 Bit        Muxes := 9     
+	   7 Input   32 Bit        Muxes := 8     
+	   2 Input   16 Bit        Muxes := 8     
+	   4 Input    8 Bit        Muxes := 8     
+	   7 Input    7 Bit        Muxes := 4     
+	   2 Input    7 Bit        Muxes := 16    
+	   7 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 2072  
+	   7 Input    1 Bit        Muxes := 3140  
+	   4 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+NDup read error: feof(1)
+An unrecoverable error has occured: 27C4EA70-293A1430-C5E7A212-F840B9C2-59C390F3-8365E470-F9A48293-C78C9C52-4A8C0862-88ABC393-33FC0F83-59F09393-59076982-0B29AC12-000813E3-3C000000
+
+*** Running vivado
+    with args -log multi_core_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source multi_core_top.tcl
+
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Tue Apr 21 14:43:02 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source multi_core_top.tcl -notrace
+Command: synth_design -top multi_core_top -part xc7a35tcpg236-3
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 7152
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 862.098 ; gain = 480.254
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'multi_core_top' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/multi_core_top.sv:16]
+INFO: [Synth 8-6157] synthesizing module 'otter_l2_cache' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_l2_cache.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'otter_l2_cache' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_l2_cache.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'FiveStageOtter' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+	Parameter BOOT_SLEEPING bound to: 1'b0 
+	Parameter USR_ID bound to: 2'b00 
+INFO: [Synth 8-6157] synthesizing module 'PC' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'PC_MUX' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC_MUX.sv:9]
+INFO: [Synth 8-226] default block is never used [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC_MUX.sv:20]
+INFO: [Synth 8-6155] done synthesizing module 'PC_MUX' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC_MUX.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'PC_REG' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC_REG.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'PC_REG' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC_REG.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'PC' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/PC.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'instr_mem' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/instr_mem.sv:11]
+INFO: [Synth 8-3876] $readmem data file 'heartbeat.mem' is read successfully [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/instr_mem.sv:19]
+INFO: [Synth 8-6155] done synthesizing module 'instr_mem' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/instr_mem.sv:11]
+INFO: [Synth 8-6157] synthesizing module 'CU_DCDR' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/CU_DCDR.sv:9]
+INFO: [Synth 8-226] default block is never used [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/CU_DCDR.sv:94]
+INFO: [Synth 8-6155] done synthesizing module 'CU_DCDR' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/CU_DCDR.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'ImmediateGenerator' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/ImmediateGenerator.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'ImmediateGenerator' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/ImmediateGenerator.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'REG_FILE' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/REG_FILE.sv:10]
+INFO: [Synth 8-6155] done synthesizing module 'REG_FILE' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/REG_FILE.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'HazardUnit' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/HazardUnit.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'HazardUnit' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/HazardUnit.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'FourMux' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FourMux.sv:9]
+INFO: [Synth 8-226] default block is never used [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FourMux.sv:21]
+INFO: [Synth 8-6155] done synthesizing module 'FourMux' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FourMux.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'TwoMux' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/TwoMux.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'TwoMux' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/TwoMux.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'ALU' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/ALU.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/ALU.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'BranchUnit' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/BranchUnit.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'BCG' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/BCG.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'BCG' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/BCG.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'BranchUnit' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/BranchUnit.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'BAG' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/BAG.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'BAG' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/BAG.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'otter_cache' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:24]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[0]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[1]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[2]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[3]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[4]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[5]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[6]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[7]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[8]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[9]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[10]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[11]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[12]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[13]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[14]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[15]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[16]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[17]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[18]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[19]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[20]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[21]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[22]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[23]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[24]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[25]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[26]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[27]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[28]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[29]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[30]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[31]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[32]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[33]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[34]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[35]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[36]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[37]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[38]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[39]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[40]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[41]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[42]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[43]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[44]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[45]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[46]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[47]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[48]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[49]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[50]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[51]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[52]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[53]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[54]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[55]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[56]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[57]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[58]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[59]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[60]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[61]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[62]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[63]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[64]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[65]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[66]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[67]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[68]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[69]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[70]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[71]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[72]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[73]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[74]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[75]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[76]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[77]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[78]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[79]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[80]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[81]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[82]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[83]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[84]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[85]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[86]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[87]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[88]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[89]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[90]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[91]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[92]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[93]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[94]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[95]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[96]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[97]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[98]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'tag_array[99]' is not inferred as ram due to incorrect usage [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:78]
+INFO: [Common 17-14] Message 'Synth 8-7186' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-226] default block is never used [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:130]
+INFO: [Synth 8-226] default block is never used [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:192]
+INFO: [Synth 8-6155] done synthesizing module 'otter_cache' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:24]
+INFO: [Synth 8-6155] done synthesizing module 'FiveStageOtter' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+INFO: [Synth 8-6157] synthesizing module 'FiveStageOtter__parameterized0' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+	Parameter BOOT_SLEEPING bound to: 1'b1 
+	Parameter USR_ID bound to: 2'b01 
+INFO: [Synth 8-6155] done synthesizing module 'FiveStageOtter__parameterized0' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+INFO: [Synth 8-6157] synthesizing module 'FiveStageOtter__parameterized1' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+	Parameter BOOT_SLEEPING bound to: 1'b1 
+	Parameter USR_ID bound to: 2'b10 
+INFO: [Synth 8-6155] done synthesizing module 'FiveStageOtter__parameterized1' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+INFO: [Synth 8-6157] synthesizing module 'FiveStageOtter__parameterized2' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+	Parameter BOOT_SLEEPING bound to: 1'b1 
+	Parameter USR_ID bound to: 2'b11 
+INFO: [Synth 8-6155] done synthesizing module 'FiveStageOtter__parameterized2' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:60]
+INFO: [Synth 8-6157] synthesizing module 'interrupt_arbiter' [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/interrupt_arbiter.sv:20]
+INFO: [Synth 8-6155] done synthesizing module 'interrupt_arbiter' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/interrupt_arbiter.sv:20]
+INFO: [Synth 8-6155] done synthesizing module 'multi_core_top' (0#1) [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/multi_core_top.sv:16]
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'memory_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+ERROR: [Synth 8-3391] Unable to infer a block/distributed RAM for 'memory_reg' because the memory pattern used is not supported. Failed to dissolve the memory into bits because the number of bits (262144) is too large. Use 'set_param synth.elaboration.rodinMoreOptions {rt::set_parameter dissolveMemorySizeLimit 262144}' to allow the memory to be dissolved into individual bits
+WARNING: [Synth 8-6014] Unused sequential element data_addr_r_reg was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/otter_cache.sv:291]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_srcA] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_srcB] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_fun] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[utype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[jtype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[btype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[itype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[stype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs1_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs2_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_srcA] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_srcB] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_fun] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[memWrite] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[memRead2] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[ir] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_srcA] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_srcB] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_fun] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[utype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[jtype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[btype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[itype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[stype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs1_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs2_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_srcA] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_srcB] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_fun] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[memWrite] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[memRead2] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[ir] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_srcA] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_srcB] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[alu_fun] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[utype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[jtype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[btype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[itype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element imm_mem_reg[stype] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:324]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs1_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rs2_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_srcA] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_srcB] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[alu_fun] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[memWrite] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[memRead2] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element wb_t_reg[ir] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:203]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[rd_used] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element execute_t_reg[mem_type] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:218]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[opcode] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs1_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+WARNING: [Synth 8-6014] Unused sequential element mem_t_reg[rs2_addr] was removed.  [C:/Users/isaac/multi-core/multi-core.srcs/sources_1/new/FiveStageOtter.sv:244]
+INFO: [Common 17-14] Message 'Synth 8-6014' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:25 ; elapsed = 00:00:29 . Memory (MB): peak = 1178.844 ; gain = 797.000
+---------------------------------------------------------------------------------
+synthesize failed
+INFO: [Common 17-83] Releasing license: Synthesis
+57 Infos, 202 Warnings, 0 Critical Warnings and 2 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Vivado Synthesis failed
+INFO: [Common 17-206] Exiting Vivado at Tue Apr 21 14:43:49 2026...

@@ -1,0 +1,40 @@
+Time resolution is 1 ps
+[IOBUS c0] t=95000 addr=12000000 data=000000b4
+[WAKE] t=105000  core 1 woke up
+[IOBUS c0] t=125000 addr=12000000 data=000000f4
+[WAKE] t=135000  core 2 woke up
+[IOBUS c0] t=155000 addr=12000000 data=00000134
+[WAKE] t=165000  core 3 woke up
+[IOBUS c1] t=12665000 addr=11000000 data=00016eb3
+[IOBUS c0] t=12695000 addr=11000000 data=00007a8f
+[IOBUS c1] t=12695000 addr=00001020 data=00016eb3
+[IOBUS c2] t=12695000 addr=11000000 data=000262d7
+[IOBUS c2] t=12725000 addr=00001040 data=000262d7
+[IOBUS c3] t=12725000 addr=11000000 data=000356fb
+[IOBUS c3] t=12755000 addr=00001060 data=000356fb
+[IOBUS c1] t=12785000 addr=12000004 data=00000000
+[IOBUS c2] t=12815000 addr=12000004 data=00000000
+[IOBUS c3] t=12845000 addr=12000004 data=00000000
+[IOBUS c0] t=13095000 addr=00001000 data=0007a314
+[IOBUS c0] t=13185000 addr=11000000 data=0007a314
+[IOBUS c0] t=13215000 addr=12000004 data=00000000
+---- sample 0 @ t=22035000 ----
+  c0: ctr=500500  sleeping=1
+  c1: ctr=93875  sleeping=1
+  c2: ctr=156375  sleeping=1
+  c3: ctr=218875  sleeping=1
+---- sample 1 @ t=42035000 ----
+  c0: ctr=500500  sleeping=1
+  c1: ctr=93875  sleeping=1
+  c2: ctr=156375  sleeping=1
+  c3: ctr=218875  sleeping=1
+---- sample 2 @ t=62035000 ----
+  c0: ctr=500500  sleeping=1
+  c1: ctr=93875  sleeping=1
+  c2: ctr=156375  sleeping=1
+  c3: ctr=218875  sleeping=1
+---- sample 3 @ t=82035000 ----
+  c0: ctr=500500  sleeping=1
+  c1: ctr=93875  sleeping=1
+  c2: ctr=156375  sleeping=1
+  c3: ctr=218875  sleeping=1

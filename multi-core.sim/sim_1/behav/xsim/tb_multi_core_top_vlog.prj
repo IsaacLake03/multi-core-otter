@@ -1,0 +1,28 @@
+# compile verilog/system verilog design source files
+sv xil_defaultlib  --include "//Mac/Home/Desktop/OtterMCU/rtl" \
+"../../../../multi-core.srcs/sources_1/new/ALU.sv" \
+"../../../../multi-core.srcs/sources_1/new/BAG.sv" \
+"../../../../multi-core.srcs/sources_1/new/BCG.sv" \
+"../../../../multi-core.srcs/sources_1/new/BranchUnit.sv" \
+"../../../../multi-core.srcs/sources_1/new/CU_DCDR.sv" \
+"../../../../multi-core.srcs/sources_1/new/FiveStageOtter.sv" \
+"../../../../multi-core.srcs/sources_1/new/FourMux.sv" \
+"../../../../multi-core.srcs/sources_1/new/HazardUnit.sv" \
+"../../../../multi-core.srcs/sources_1/new/ImmediateGenerator.sv" \
+"../../../../multi-core.srcs/sources_1/new/PC.sv" \
+"../../../../multi-core.srcs/sources_1/new/PC_MUX.sv" \
+"../../../../multi-core.srcs/sources_1/new/PC_REG.sv" \
+"../../../../multi-core.srcs/sources_1/new/REG_FILE.sv" \
+"../../../../multi-core.srcs/sources_1/new/TwoMux.sv" \
+"../../../../multi-core.srcs/sources_1/new/instr_mem.sv" \
+"../../../../multi-core.srcs/sources_1/new/interrupt_arbiter.sv" \
+"../../../../multi-core.srcs/sources_1/new/multi_core_top.sv" \
+"../../../../multi-core.srcs/sources_1/new/otter_cache.sv" \
+"../../../../multi-core.srcs/sources_1/new/otter_l2_cache.sv" \
+"../../../../multi-core.srcs/sim_1/new/tb_multi_core_top.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_otter_cache_behav/xsimk.exe -simmode gui -wdb tb_otter_cache_behav.wdb -simrunnum 0 -socket 56034
+Design successfully loaded
+Design Loading Memory Usage: 38584 KB (Peak: 38584 KB)
+Design Loading CPU Usage: 2640 ms
+Simulation completed
+Simulation Memory Usage: 40104 KB (Peak: 40104 KB)
+Simulation CPU Usage: 3046 ms

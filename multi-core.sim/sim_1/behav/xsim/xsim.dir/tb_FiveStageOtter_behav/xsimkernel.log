@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_FiveStageOtter_behav/xsimk.exe -simmode gui -wdb tb_FiveStageOtter_behav.wdb -simrunnum 0 -socket 64023
+Design successfully loaded
+Design Loading Memory Usage: 39080 KB (Peak: 39080 KB)
+Design Loading CPU Usage: 2687 ms
+Simulation completed
+Simulation Memory Usage: 41760 KB (Peak: 41760 KB)
+Simulation CPU Usage: 3108 ms

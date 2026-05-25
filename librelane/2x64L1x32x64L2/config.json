@@ -1,0 +1,19 @@
+{
+ "DESIGN_NAME": "multi_core_cache",
+ "VERILOG_FILES":["dir::otter_cache.sv", "dir::multi_core_cache.sv", "dir::otter_l2_cache.sv"],
+ "CLOCK_PERIOD": 1000,
+ "CLOCK_PORT": "i_clk",
+
+  "FP_CORE_UTIL": 95,
+  "PL_TARGET_DENSITY" : 0.13,
+
+  "DIODE_INSERTION_STRATEGY" : 0,
+  "DIE_AREA" : "0 0 1750 1750",
+  "FP_SIZING" : "absolute",
+  "CELL_PAD": 8
+}
+
+
+
+
+

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_multi_core_top_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="\$unit_ALU_sv_1126608401 " />
+            <top_module name="glbl" />
+            <top_module name="tb_multi_core_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="13,109.773 ns"></ZoomStartTime>
+      <ZoomEndTime time="13,501.139 ns"></ZoomEndTime>
+      <Cursor1Time time="13,175.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="150"></NameColumnWidth>
+      <ValueColumnWidth column_width="124"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="8" />
+   <wvobject fp_name="/tb_multi_core_top/DUT/core0/ProgramCounter/PC_OUT" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="label">Core 0 PC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/core1/ProgramCounter/PC_OUT" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="label">Core 1 PC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/core2/ProgramCounter/PC_OUT" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="label">Core 2 PC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/core3/ProgramCounter/PC_OUT" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC_OUT[31:0]</obj_property>
+      <obj_property name="label">Core 3 PC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/L2/memory[128]" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[128][255:0]</obj_property>
+      <obj_property name="ObjectShortName">[128][255:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="label">Final Output</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/L2/memory[129]" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[129][255:0]</obj_property>
+      <obj_property name="ObjectShortName">[129][255:0]</obj_property>
+      <obj_property name="label">Core 1 Output</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/L2/memory[130]" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[130][255:0]</obj_property>
+      <obj_property name="ObjectShortName">[130][255:0]</obj_property>
+      <obj_property name="label">Core 2 Output</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_multi_core_top/DUT/L2/memory[131]" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[131][255:0]</obj_property>
+      <obj_property name="ObjectShortName">[131][255:0]</obj_property>
+      <obj_property name="label">Core 3 Output</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+</wave_config>

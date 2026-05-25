@@ -1,0 +1,15 @@
+#-----------------------------------------------------------
+# Vivado v2021.2 (64-bit)
+# SW Build 3367213 on Tue Oct 19 02:48:09 MDT 2021
+# IP Build 3369179 on Thu Oct 21 08:25:16 MDT 2021
+# Start of session at: Mon Mar  2 13:47:30 2026
+# Process ID: 29680
+# Current directory: C:/Users/mateo/OneDrive/Documents/GitHub/multi-core
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent3628 C:\Users\mateo\OneDrive\Documents\GitHub\multi-core\multi-core.xpr
+# Log file: C:/Users/mateo/OneDrive/Documents/GitHub/multi-core/vivado.log
+# Journal file: C:/Users/mateo/OneDrive/Documents/GitHub/multi-core\vivado.jou
+# Running On: DESKTOP-P1UN5I2, OS: Windows, CPU Frequency: 2803 MHz, CPU Physical cores: 4, Host memory: 16893 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/mateo/OneDrive/Documents/GitHub/multi-core/multi-core.xpr
+update_compile_order -fileset sources_1

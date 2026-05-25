@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Thu Mar  5 17:42:46 2026
+# Process ID         : 18272
+# Current directory  : C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.runs/synth_1
+# Command line       : vivado.exe -log multi_core_cache.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source multi_core_cache.tcl
+# Log file           : C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.runs/synth_1/multi_core_cache.vds
+# Journal file       : C:/Users/Wyatt/Documents/School/EE531/multi-core/multi-core.runs/synth_1\vivado.jou
+# Running On         : MSI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8402 MB
+# Swap memory        : 17173 MB
+# Total Virtual      : 25576 MB
+# Available Virtual  : 1879 MB
+#-----------------------------------------------------------
+source multi_core_cache.tcl -notrace

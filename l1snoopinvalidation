@@ -1,0 +1,54 @@
+
+
+//L1 snoop invalidation from L2
+
+//verify again
+
+
+
+
+
+            case (current_state)
+
+                // ----------------------------------------
+                STATE_IDLE: begin
+                    stall    <= 1'b0;
+                    L2_req   <= 1'b0;
+                    L2_write <= 1'b0;
+
+                    if (idle_guard) begin
+                        // One immunity cycle after COMPLETE so the processor
+                        // has time to deassert mem_read/mem_write before we
+                        // re-sample (prevents spurious double-capture)
+                        idle_guard <= 1'b0;
+
+                    end else if (mem_read || mem_write) begin
+                        data_valid    <= 1'b0;
+                        stall         <= 1'b1;
+                        current_state <= STATE_CAPTURE;
+                    end
+
+                    // TODO: Snoop invalidation handling goes here.
+                    //       When snoop_inv_valid is high and snoop_id != usr_id,
+                    //       check if inv_index holds a matching tag and invalidate.
+                    //       Remember: place this block AFTER the case statement
+                    //       so it has last-write priority over any FSM writes
+                    //       to state_array / valid_array in the same cycle.
+                    
+                    if (snoop_inv_valid && (snoop_id != usr_id)) begin
+                        // if the cache holds the snooped line, invalidate it.
+                        if (valid_array[inv_index] &&
+                           (tag_array[inv_index] == inv_tag) &&
+                           (state_array[inv_index] != MSI_I)) begin
+
+                            state_array[inv_index] <= MSI_I;
+                            valid_array[inv_index] <= 1'b0;
+                    end
+            end
+     
+                end
+
+                // ----------------------------------------
+                STATE_CAPTURE: begin
+                    // Latch all request signals so they stay stable
+                    // throughout the rest of the pipeline
